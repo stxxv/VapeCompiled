@@ -382,7 +382,7 @@ run(function()
 											extra = {
 												rizz = 'Bro.',
 												owo = 'h-hi sevengwanddad~',
-												those = workspace.Name == 'Okay'
+												those = false
 											}
 										})
 									end
@@ -631,12 +631,12 @@ run(function()
 	vape.Categories.Blatant:CreateModule({
 		Name = 'NoSlowdown',
 		Function = function(callback)
-			local func = debug.getproto(bd.MovementController.KnitStart, 7)
+			local func = debug.getproto(bd.MovementController.KnitStart, 2)
 	
 			if callback then
 				old = debug.getconstants(func)
 				for i, v in old do
-					if type(v) == 'string' and (v:find('Client') or v == 'IsChargingBow') and v ~= 'ClientSneaking' then
+					if type(v) == 'string' and (v:find('Client') or v == 'GoldAppleEating' or v == 'IsChargingBow') and v ~= 'ClientSneaking' then
 						debug.setconstant(func, i, 'IsSpectating')
 					end
 				end
@@ -684,11 +684,11 @@ run(function()
 		Name = 'ProjectileAimbot',
 		Function = function(callback)
 			if callback then
-				old = hookfunction(debug.getupvalue(bd.BowClient.Start, 11), function(...)
+				old = hookfunction(debug.getupvalue(bd.BowClient.Start, 15), function(...)
 					return aimFunction(...)
 				end)
 			else
-				hookfunction(debug.getupvalue(bd.BowClient.Start, 11), old)
+				hookfunction(debug.getupvalue(bd.BowClient.Start, 15), old)
 				old = nil
 			end
 		end,
@@ -859,9 +859,8 @@ run(function()
 												block_type = btype,
 												extra = {
 													rizz = 'Bro.',
-													owo = 'What\'s this? OwO',
-													those = nil,
-													those = workspace.Name == 'Ok'
+													owo = 'h-hi sevengwanddad~',
+													those = false
 												}
 											})
 											fake:Destroy()
