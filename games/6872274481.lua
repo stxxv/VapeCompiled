@@ -6247,7 +6247,7 @@ run(function()
 				local speedpotion = getItem('speed_potion')
 				if speedpotion and (not lplr.Character:GetAttribute('StatusEffect_speed')) then
 					switchItem(speedpotion.tool, 0)
-					bedwars.Client:Get(remotes.StartConsume):CallServer({
+					bedwars.Client:Get(remotes.StartConsume):SendToServer({
 	                    ['item'] = speedpotion.tool
 	                })
 					task.wait(0.6)
@@ -6263,7 +6263,7 @@ run(function()
 					
 					if apple then
 						switchItem(apple.tool, 0)
-						bedwars.Client:Get(remotes.StartConsume):CallServer({
+						bedwars.Client:Get(remotes.StartConsume):SendToServer({
 	                        ['item'] = apple.tool
 	                    })
 						task.wait(0.6)
@@ -6280,7 +6280,7 @@ run(function()
 	
 					if shield then
 						switchItem(shield.tool, 0)
-						bedwars.Client:Get(remotes.StartConsume):CallServer({
+						bedwars.Client:Get(remotes.StartConsume):SendToServer({
 	                        ['item'] = shield.tool
 	                    })
 						task.wait(0.6)
