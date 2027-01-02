@@ -739,6 +739,8 @@ for _, v in {'AntiRagdoll', 'TriggerBot', 'SilentAim', 'AutoRejoin', 'Rejoin', '
 	vape:Remove(v)
 end
 
+notif('Vape', 'Some features are patched temporarily, I am on a holiday rn so I can't patch it however please use with caution!', 4)
+
 run(function()
 	local AimAssist
 	local Targets
